@@ -349,6 +349,60 @@
     50% { transform: scaleY(0.4); }
   }
 
+  /* Error-bar uncertainty visual */
+  .error-bar-chart {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+  .error-bar-point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 24px;
+  }
+  .error-bar-whisker {
+    position: absolute;
+    width: 2px;
+    background: rgba(255,255,255,0.15);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .error-bar-cap {
+    position: absolute;
+    width: 10px;
+    height: 2px;
+    background: rgba(255,255,255,0.25);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .error-bar-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
+  .error-bar-label {
+    position: absolute;
+    bottom: -14px;
+    font-size: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: center;
+    width: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
   /* Ruler metaphor */
   .ruler-visual {
     display: flex;
@@ -817,13 +871,13 @@
           <h5>Leaky Conversion</h5>
           <p class="mc-desc">A full glass of capacity rides the SDLC conveyor, leaking through delays and rework. By the time it arrives, only about a quarter becomes real leverage.</p>
         </div>
-        <!-- Noisy signal: overlapping improvements -->
+        <!-- Noisy signal: error-bar uncertainty -->
         <div class="metaphor-card mc-conversion">
           <div class="mc-visual">
-            <div class="noise-bars" id="noiseBars" aria-hidden="true"></div>
+            <div class="error-bar-chart" id="errorBarChart" aria-hidden="true"></div>
           </div>
           <h5>Signal Lost in Noise</h5>
-          <p class="mc-desc">Overlapping improvement efforts create a noisy aggregate signal. Without the ability to isolate and measure each, organizations see only the chaotic net effect.</p>
+          <p class="mc-desc">Each point is an improvement. Error bars show measurement uncertainty. Changes inside the range are uninterpretable — you can't confirm progress no matter how real it is.</p>
         </div>
       </div>
       <div class="problem-callout">
@@ -1174,24 +1228,86 @@
   })();
 
   /* ---------------------------------------------------------------
-     Noise bars
+     Error-bar uncertainty chart
      --------------------------------------------------------------- */
   (function() {
-    var container = document.getElementById('noiseBars');
+    var container = document.getElementById('errorBarChart');
     if (!container) return;
-    var barCount = 32;
-    for (var i = 0; i < barCount; i++) {
-      var bar = document.createElement('div');
-      bar.className = 'noise-bar';
-      var h = 15 + Math.random() * 55;
-      bar.style.height = h + 'px';
-      var hue = Math.random() > 0.5 ? '39' : '210'; // orange-ish or blue-ish
-      var opacity = 0.25 + Math.random() * 0.45;
-      bar.style.background = 'hsla(' + hue + ', 80%, 55%, ' + opacity + ')';
-      bar.style.animationDelay = (Math.random() * 1.8) + 's';
-      bar.style.animationDuration = (1.2 + Math.random() * 1.2) + 's';
-      container.appendChild(bar);
-    }
+
+    // Points: each has a baseline position (% from bottom) and an error range (px)
+    // Higher points get larger error bars
+    var points = [
+      { base: 15, range: 6,  color: 'var(--green)',  label: 'Precise' },
+      { base: 25, range: 10, color: 'var(--green)',  label: '' },
+      { base: 38, range: 16, color: 'var(--accent)', label: '' },
+      { base: 50, range: 24, color: 'var(--orange)', label: '' },
+      { base: 62, range: 32, color: 'var(--orange)', label: '' },
+      { base: 75, range: 42, color: 'var(--red)',    label: '' },
+      { base: 85, range: 52, color: 'var(--red)',    label: 'Uncertain' }
+    ];
+
+    var chartHeight = 90;
+
+    points.forEach(function(p) {
+      var col = document.createElement('div');
+      col.className = 'error-bar-point';
+
+      var centerY = chartHeight - (p.base / 100 * chartHeight);
+      var halfRange = p.range / 2;
+      var topY = centerY - halfRange;
+      var bottomY = centerY + halfRange;
+
+      // Whisker (vertical line)
+      var whisker = document.createElement('div');
+      whisker.className = 'error-bar-whisker';
+      whisker.style.top = topY + 'px';
+      whisker.style.height = p.range + 'px';
+      col.appendChild(whisker);
+
+      // Top cap
+      var topCap = document.createElement('div');
+      topCap.className = 'error-bar-cap';
+      topCap.style.top = topY + 'px';
+      col.appendChild(topCap);
+
+      // Bottom cap
+      var bottomCap = document.createElement('div');
+      bottomCap.className = 'error-bar-cap';
+      bottomCap.style.top = (bottomY - 2) + 'px';
+      col.appendChild(bottomCap);
+
+      // Dot (animated within range)
+      var dot = document.createElement('div');
+      dot.className = 'error-bar-dot';
+      dot.style.background = p.color;
+      dot.style.top = centerY + 'px';
+      col.appendChild(dot);
+
+      // Label (only for first and last)
+      if (p.label) {
+        var lbl = document.createElement('div');
+        lbl.className = 'error-bar-label';
+        lbl.textContent = p.label;
+        col.appendChild(lbl);
+      }
+
+      container.appendChild(col);
+
+      // Animate the dot jittering within its error bar range
+      if (!reducedMotion) {
+        var speed = 800 + Math.random() * 1200;
+        var phase = Math.random() * Math.PI * 2;
+        function jitter(ts) {
+          var t = (ts || 0) / speed + phase;
+          // Combine two sine waves for organic movement
+          var offset = Math.sin(t) * 0.6 + Math.sin(t * 2.3) * 0.4;
+          var px = centerY + offset * halfRange * 0.85;
+          dot.style.top = px + 'px';
+          requestAnimationFrame(jitter);
+        }
+        requestAnimationFrame(jitter);
+      }
+    });
   })();
 
   /* ---------------------------------------------------------------
