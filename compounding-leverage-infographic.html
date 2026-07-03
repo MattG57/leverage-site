@@ -1059,10 +1059,10 @@
         <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Workflow Proficiency below, developer at overlap">
           <!-- Upper loop: Process/Systems Leverage -->
           <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(88,166,255,0.25)" stroke-width="1.5"/>
-          <!-- Animated arc on upper loop -->
-          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="90 382" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 120 80" to="360 120 80" dur="18s" repeatCount="indefinite"/>
-          </ellipse>
+          <!-- Single dot traversing both loops (figure-8 path) -->
+          <circle r="5" fill="var(--accent)">
+            <animateMotion dur="16s" repeatCount="indefinite" path="M 120,80 A 75,50 0 1,1 119.9,80 A 75,50 0 1,1 120,80 M 120,190 A 85,58 0 1,0 119.9,190 A 85,58 0 1,0 120,190"/>
+          </circle>
           <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Process / Systems</text>
           <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Leverage</text>
           <!-- Upper loop step labels -->
@@ -1073,10 +1073,6 @@
 
           <!-- Lower loop: Workflow Proficiency -->
           <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(188,140,255,0.2)" stroke-width="1.5"/>
-          <!-- Animated arc on lower loop -->
-          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="var(--purple)" stroke-width="2" stroke-dasharray="100 434" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 120 190" to="-360 120 190" dur="14s" repeatCount="indefinite"/>
-          </ellipse>
           <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--purple)" font-weight="700">Workflow Proficiency</text>
           <!-- Lower loop step labels -->
           <text x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
@@ -1139,9 +1135,10 @@
         <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Agent Proficiency below, agent at overlap">
           <!-- Upper loop: Process/Systems Leverage -->
           <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(63,185,80,0.25)" stroke-width="1.5"/>
-          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="90 382" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 120 80" to="360 120 80" dur="12s" repeatCount="indefinite"/>
-          </ellipse>
+          <!-- Dot on upper loop -->
+          <circle r="5" fill="var(--green)">
+            <animateMotion dur="10s" repeatCount="indefinite" path="M 195,80 A 75,50 0 1,1 194.9,80 A 75,50 0 1,1 195,80"/>
+          </circle>
           <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Process / Systems</text>
           <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Leverage</text>
           <!-- Upper loop step labels -->
@@ -1152,9 +1149,10 @@
 
           <!-- Lower loop: Agent Proficiency -->
           <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(63,185,80,0.15)" stroke-width="1.5"/>
-          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="100 434" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 120 190" to="-360 120 190" dur="9s" repeatCount="indefinite"/>
-          </ellipse>
+          <!-- Dot on lower loop -->
+          <circle r="5" fill="var(--green)">
+            <animateMotion dur="8s" repeatCount="indefinite" path="M 205,190 A 85,58 0 1,0 204.9,190 A 85,58 0 1,0 205,190"/>
+          </circle>
           <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Agent Proficiency</text>
           <!-- Lower loop step labels -->
           <text x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
