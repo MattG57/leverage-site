@@ -482,7 +482,7 @@
   /* Flywheel SVG */
   .flywheel-svg {
     width: 100%;
-    max-width: 220px;
+    max-width: 240px;
     height: auto;
     margin-bottom: 8px;
   }
@@ -1056,28 +1056,41 @@
       <!-- LEFT: Human Flywheel (Today) -->
       <div class="decisions-panel">
         <div class="decisions-panel-label"><span class="phase-tag phase-today">Today</span></div>
-        <svg class="flywheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: developer workflow proficiency cycle with improvement decisions">
-          <!-- Outer ring: Process/Systems Leverage -->
-          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(88,166,255,0.2)" stroke-width="1.5"/>
-          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="120 433" stroke-dashoffset="-30" opacity="0.6">
-            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/>
-          </circle>
-          <text x="100" y="26" text-anchor="middle" font-size="7" fill="var(--accent)" font-weight="600">Process / Systems Leverage</text>
-          <!-- Inner ring: Workflow Proficiency -->
-          <circle cx="100" cy="108" r="52" fill="none" stroke="rgba(188,140,255,0.2)" stroke-width="1.5"/>
-          <circle cx="100" cy="108" r="52" fill="none" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="80 247" stroke-dashoffset="-20" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 100 108" to="-360 100 108" dur="12s" repeatCount="indefinite"/>
-          </circle>
-          <text x="100" y="100" text-anchor="middle" font-size="7" fill="var(--purple)" font-weight="600">Workflow</text>
-          <text x="100" y="110" text-anchor="middle" font-size="7" fill="var(--purple)" font-weight="600">Proficiency</text>
-          <!-- Developer icon -->
-          <text x="100" y="128" text-anchor="middle" font-size="16">👩‍💻</text>
-          <!-- Loop labels -->
-          <text x="38" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Share</text>
-          <text x="162" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Reuse</text>
-          <text x="100" y="178" font-size="6" fill="var(--muted)" text-anchor="middle">Execute → Learn</text>
-          <text x="42" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Improve</text>
-          <text x="158" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Plan</text>
+        <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Workflow Proficiency below, developer at overlap">
+          <!-- Upper loop: Process/Systems Leverage -->
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(88,166,255,0.25)" stroke-width="1.5"/>
+          <!-- Animated arc on upper loop -->
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="90 382" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 120 80" to="360 120 80" dur="18s" repeatCount="indefinite"/>
+          </ellipse>
+          <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Process / Systems</text>
+          <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Leverage</text>
+          <!-- Upper loop step labels -->
+          <text x="42" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Improve</text>
+          <text x="42" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">Process Options</text>
+          <text x="198" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Increase Usage</text>
+          <text x="198" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">of Good Options</text>
+
+          <!-- Lower loop: Workflow Proficiency -->
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(188,140,255,0.2)" stroke-width="1.5"/>
+          <!-- Animated arc on lower loop -->
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="var(--purple)" stroke-width="2" stroke-dasharray="100 434" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 120 190" to="-360 120 190" dur="14s" repeatCount="indefinite"/>
+          </ellipse>
+          <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--purple)" font-weight="700">Workflow Proficiency</text>
+          <!-- Lower loop step labels -->
+          <text x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
+          <text x="35" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">to Learn</text>
+          <text x="205" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Plan &amp; Decide</text>
+          <text x="205" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">Approach</text>
+          <text x="120" y="256" text-anchor="middle" font-size="7" fill="var(--muted)">Execute Task</text>
+
+          <!-- Connection text between loops -->
+          <text x="120" y="118" text-anchor="middle" font-size="7" fill="var(--fg)" font-weight="600">Share &amp; Reuse</text>
+          <text x="120" y="127" text-anchor="middle" font-size="6.5" fill="var(--muted)">Skills / Options / Modules</text>
+
+          <!-- Developer icon at overlap -->
+          <text x="120" y="150" text-anchor="middle" font-size="18">👩‍💻</text>
         </svg>
         <div class="decision-callouts">
           <div class="decision-callout">What is the next best decision?</div>
@@ -1123,28 +1136,39 @@
       <!-- RIGHT: Agent Flywheel (Future) -->
       <div class="decisions-panel">
         <div class="decisions-panel-label"><span class="phase-tag phase-future">Future</span></div>
-        <svg class="flywheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: agent proficiency cycle with evaluable decisions">
-          <!-- Outer ring: Process/Systems Leverage -->
-          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(63,185,80,0.2)" stroke-width="1.5"/>
-          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="120 433" stroke-dashoffset="-30" opacity="0.6">
-            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="14s" repeatCount="indefinite"/>
-          </circle>
-          <text x="100" y="26" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Process / Systems Leverage</text>
-          <!-- Inner ring: Agent Proficiency -->
-          <circle cx="100" cy="108" r="52" fill="none" stroke="rgba(63,185,80,0.3)" stroke-width="1.5"/>
-          <circle cx="100" cy="108" r="52" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="80 247" stroke-dashoffset="-20" opacity="0.7">
-            <animateTransform attributeName="transform" type="rotate" from="0 100 108" to="-360 100 108" dur="8s" repeatCount="indefinite"/>
-          </circle>
-          <text x="100" y="100" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Agent</text>
-          <text x="100" y="110" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Proficiency</text>
-          <!-- Agent icon -->
-          <text x="100" y="128" text-anchor="middle" font-size="16">🤖</text>
-          <!-- Loop labels -->
-          <text x="38" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Share</text>
-          <text x="162" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Reuse</text>
-          <text x="100" y="178" font-size="6" fill="var(--muted)" text-anchor="middle">Execute → Evaluate</text>
-          <text x="42" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Improve</text>
-          <text x="158" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Plan</text>
+        <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Agent Proficiency below, agent at overlap">
+          <!-- Upper loop: Process/Systems Leverage -->
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(63,185,80,0.25)" stroke-width="1.5"/>
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="90 382" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 120 80" to="360 120 80" dur="12s" repeatCount="indefinite"/>
+          </ellipse>
+          <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Process / Systems</text>
+          <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Leverage</text>
+          <!-- Upper loop step labels -->
+          <text x="42" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Improve</text>
+          <text x="42" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">Process Options</text>
+          <text x="198" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Increase Usage</text>
+          <text x="198" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">of Good Options</text>
+
+          <!-- Lower loop: Agent Proficiency -->
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(63,185,80,0.15)" stroke-width="1.5"/>
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="100 434" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 120 190" to="-360 120 190" dur="9s" repeatCount="indefinite"/>
+          </ellipse>
+          <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Agent Proficiency</text>
+          <!-- Lower loop step labels -->
+          <text x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
+          <text x="35" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">to Evaluate</text>
+          <text x="205" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Plan &amp; Decide</text>
+          <text x="205" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">Approach</text>
+          <text x="120" y="256" text-anchor="middle" font-size="7" fill="var(--muted)">Execute Task</text>
+
+          <!-- Connection text between loops -->
+          <text x="120" y="118" text-anchor="middle" font-size="7" fill="var(--fg)" font-weight="600">Share &amp; Reuse</text>
+          <text x="120" y="127" text-anchor="middle" font-size="6.5" fill="var(--muted)">Skills / Options / Modules</text>
+
+          <!-- Agent icon at overlap -->
+          <text x="120" y="150" text-anchor="middle" font-size="18">🤖</text>
         </svg>
         <div class="decision-callouts">
           <div class="decision-callout" style="border-color:rgba(63,185,80,0.2);">Evals on agent decision-making</div>
