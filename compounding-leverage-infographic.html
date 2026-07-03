@@ -402,6 +402,47 @@
     left: 50%;
     transform: translateX(-50%);
   }
+  .error-bar-axes {
+    position: relative;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .error-bar-x-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: var(--muted);
+    padding: 0 4px;
+    margin-top: 18px;
+  }
+  .error-bar-x-axis .axis-arrow {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.2));
+    margin: 0 6px;
+    position: relative;
+  }
+  .error-bar-x-axis .axis-arrow::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .error-bar-x-label-left { color: var(--green); font-weight: 600; }
+  .error-bar-x-label-right { color: var(--red); font-weight: 600; }
+  .error-bar-y-label {
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+    transform-origin: center center;
+  }
 
   /* Ruler metaphor */
   .ruler-visual {
@@ -874,10 +915,17 @@
         <!-- Noisy signal: error-bar uncertainty -->
         <div class="metaphor-card mc-conversion">
           <div class="mc-visual">
-            <div class="error-bar-chart" id="errorBarChart" aria-hidden="true"></div>
+            <div style="position:relative;">
+              <div class="error-bar-chart" id="errorBarChart" aria-hidden="true"></div>
+              <div class="error-bar-x-axis">
+                <span class="error-bar-x-label-left">Local task</span>
+                <div class="axis-arrow"></div>
+                <span class="error-bar-x-label-right">Org-wide</span>
+              </div>
+            </div>
           </div>
           <h5>Signal Lost in Noise</h5>
-          <p class="mc-desc">Each point is an improvement. Error bars show measurement uncertainty. Changes inside the range are uninterpretable — you can't confirm progress no matter how real it is.</p>
+          <p class="mc-desc">As capacity grows and improvements pass through more conversion steps, uncertainty compounds. Changes inside the error range are uninterpretable — measurement precision becomes the ceiling on what can be justified.</p>
         </div>
       </div>
       <div class="problem-callout">
@@ -1237,13 +1285,13 @@
     // Points: each has a baseline position (% from bottom) and an error range (px)
     // Higher points get larger error bars
     var points = [
-      { base: 15, range: 6,  color: 'var(--green)',  label: 'Precise' },
+      { base: 15, range: 6,  color: 'var(--green)',  label: 'Confirmable' },
       { base: 25, range: 10, color: 'var(--green)',  label: '' },
       { base: 38, range: 16, color: 'var(--accent)', label: '' },
       { base: 50, range: 24, color: 'var(--orange)', label: '' },
       { base: 62, range: 32, color: 'var(--orange)', label: '' },
       { base: 75, range: 42, color: 'var(--red)',    label: '' },
-      { base: 85, range: 52, color: 'var(--red)',    label: 'Uncertain' }
+      { base: 85, range: 52, color: 'var(--red)',    label: 'Unjustifiable' }
     ];
 
     var chartHeight = 90;
