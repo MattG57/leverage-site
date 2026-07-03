@@ -925,7 +925,7 @@
             </div>
           </div>
           <h5>Signal Lost in Noise</h5>
-          <p class="mc-desc">As capacity grows and improvements pass through more conversion steps, uncertainty compounds. Changes inside the error range are uninterpretable — measurement precision becomes the ceiling on what can be intended or proven.</p>
+          <p class="mc-desc">Uncertainty compounds with scope. Changes inside the error range can't be intended or proven — measurement precision is the ceiling.</p>
         </div>
       </div>
       <div class="problem-callout">
@@ -1285,12 +1285,12 @@
     // Points: each has a baseline position (% from bottom) and an error range (px)
     // Higher points get larger error bars
     var points = [
-      { base: 12, range: 4,  color: 'var(--green)',  label: 'Confirmable' },
-      { base: 28, range: 12, color: 'var(--green)',  label: '' },
-      { base: 45, range: 26, color: 'var(--accent)', label: '' },
-      { base: 62, range: 42, color: 'var(--orange)', label: '' },
-      { base: 78, range: 58, color: 'var(--red)',    label: '' },
-      { base: 90, range: 72, color: 'var(--red)',    label: 'Unjustifiable' }
+      { base: 18, range: 6,  color: 'var(--green)',  label: 'Confirmable' },
+      { base: 32, range: 14, color: 'var(--green)',  label: '' },
+      { base: 46, range: 24, color: 'var(--accent)', label: '' },
+      { base: 58, range: 36, color: 'var(--orange)', label: '' },
+      { base: 70, range: 48, color: 'var(--red)',    label: '' },
+      { base: 82, range: 60, color: 'var(--red)',    label: 'Unjustifiable' }
     ];
 
     var chartHeight = 90;
