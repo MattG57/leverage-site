@@ -444,6 +444,115 @@
     transform-origin: center center;
   }
 
+  /* Decisions section — three-panel layout */
+  .decisions-panels {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .decisions-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .decisions-panel-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--muted);
+  }
+  .decisions-panel-label .phase-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 9px;
+  }
+  .phase-today { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .phase-how { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .phase-future { background: rgba(63,185,80,0.15); color: var(--green); }
+
+  /* Flywheel SVG */
+  .flywheel-svg {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  /* Decision callouts */
+  .decision-callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .decision-callout {
+    font-size: 9px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--fg);
+  }
+
+  /* 5-ways levers */
+  .levers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+  .lever-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lever-bar {
+    height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 8px;
+    font-weight: 600;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .lever-desc {
+    font-size: 8px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .lever-parallel {
+    display: flex;
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .lever-parallel-block {
+    background: rgba(188,140,255,0.2);
+    border: 1px solid rgba(188,140,255,0.3);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 7px;
+    color: var(--purple);
+  }
+
+  @media (max-width: 700px) {
+    .decisions-panels {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
   /* Ruler metaphor */
   .ruler-visual {
     display: flex;
@@ -934,6 +1043,122 @@
     </div>
   </section>
 
+  <!-- 2b. DECISIONS — the flywheel of improving decisions -->
+  <section class="insight" id="decisions">
+    <div class="section-head">
+      <div class="section-label">The flywheel of improving decisions</div>
+      <button class="share-btn" data-share="decisions" aria-label="Copy link to this insight" title="Copy link to this insight"></button>
+    </div>
+    <p class="section-desc" style="text-align:center; max-width:700px; margin:0 auto 16px; color:var(--muted); font-size:13px;">
+      Freed capacity creates a choice: build more, or improve <em>how</em> you build. Developers who improve decisions create compounding leverage.
+    </p>
+    <div class="decisions-panels">
+      <!-- LEFT: Human Flywheel (Today) -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-today">Today</span></div>
+        <svg class="flywheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: developer workflow proficiency cycle with improvement decisions">
+          <!-- Outer ring: Process/Systems Leverage -->
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(88,166,255,0.2)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="120 433" stroke-dashoffset="-30" opacity="0.6">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/>
+          </circle>
+          <text x="100" y="26" text-anchor="middle" font-size="7" fill="var(--accent)" font-weight="600">Process / Systems Leverage</text>
+          <!-- Inner ring: Workflow Proficiency -->
+          <circle cx="100" cy="108" r="52" fill="none" stroke="rgba(188,140,255,0.2)" stroke-width="1.5"/>
+          <circle cx="100" cy="108" r="52" fill="none" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="80 247" stroke-dashoffset="-20" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 108" to="-360 100 108" dur="12s" repeatCount="indefinite"/>
+          </circle>
+          <text x="100" y="100" text-anchor="middle" font-size="7" fill="var(--purple)" font-weight="600">Workflow</text>
+          <text x="100" y="110" text-anchor="middle" font-size="7" fill="var(--purple)" font-weight="600">Proficiency</text>
+          <!-- Developer icon -->
+          <text x="100" y="128" text-anchor="middle" font-size="16">👩‍💻</text>
+          <!-- Loop labels -->
+          <text x="38" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Share</text>
+          <text x="162" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Reuse</text>
+          <text x="100" y="178" font-size="6" fill="var(--muted)" text-anchor="middle">Execute → Learn</text>
+          <text x="42" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Improve</text>
+          <text x="158" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Plan</text>
+        </svg>
+        <div class="decision-callouts">
+          <div class="decision-callout">What is the next best decision?</div>
+          <div class="decision-callout">Which option gives the most leverage?</div>
+          <div class="decision-callout">Was execution faster or better?</div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: 5 Improvement Levers -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-how">How</span></div>
+        <div class="levers-list">
+          <div class="lever-row">
+            <div class="lever-bar" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);">Single Task</div>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:80%; background:rgba(88,166,255,0.15); border:1px solid rgba(88,166,255,0.3);">AI-Assisted</div>
+            <span class="lever-desc">Ad Hoc AI</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:60%; background:rgba(188,140,255,0.15); border:1px solid rgba(188,140,255,0.3);">Agents</div>
+            <span class="lever-desc">AI-Driven</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:40%; background:rgba(63,185,80,0.15); border:1px solid rgba(63,185,80,0.3);">Automated</div>
+            <span class="lever-desc">Tools</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:28%; background:rgba(210,153,34,0.15); border:1px solid rgba(210,153,34,0.3);">Reuse</div>
+            <span class="lever-desc">Components</span>
+          </div>
+          <div style="margin-top:8px; border-top:1px solid var(--card-border); padding-top:8px;">
+            <div style="font-size:8px; color:var(--muted); margin-bottom:4px;">+ Parallelism</div>
+            <div class="lever-parallel">
+              <div class="lever-parallel-block">Task 1</div>
+              <div class="lever-parallel-block">Task 2</div>
+              <div class="lever-parallel-block">Task 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Agent Flywheel (Future) -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-future">Future</span></div>
+        <svg class="flywheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flywheel: agent proficiency cycle with evaluable decisions">
+          <!-- Outer ring: Process/Systems Leverage -->
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(63,185,80,0.2)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="120 433" stroke-dashoffset="-30" opacity="0.6">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="14s" repeatCount="indefinite"/>
+          </circle>
+          <text x="100" y="26" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Process / Systems Leverage</text>
+          <!-- Inner ring: Agent Proficiency -->
+          <circle cx="100" cy="108" r="52" fill="none" stroke="rgba(63,185,80,0.3)" stroke-width="1.5"/>
+          <circle cx="100" cy="108" r="52" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="80 247" stroke-dashoffset="-20" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 108" to="-360 100 108" dur="8s" repeatCount="indefinite"/>
+          </circle>
+          <text x="100" y="100" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Agent</text>
+          <text x="100" y="110" text-anchor="middle" font-size="7" fill="var(--green)" font-weight="600">Proficiency</text>
+          <!-- Agent icon -->
+          <text x="100" y="128" text-anchor="middle" font-size="16">🤖</text>
+          <!-- Loop labels -->
+          <text x="38" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Share</text>
+          <text x="162" y="80" font-size="6" fill="var(--muted)" text-anchor="middle">Reuse</text>
+          <text x="100" y="178" font-size="6" fill="var(--muted)" text-anchor="middle">Execute → Evaluate</text>
+          <text x="42" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Improve</text>
+          <text x="158" y="140" font-size="6" fill="var(--muted)" text-anchor="middle">Plan</text>
+        </svg>
+        <div class="decision-callouts">
+          <div class="decision-callout" style="border-color:rgba(63,185,80,0.2);">Evals on agent decision-making</div>
+          <div class="decision-callout" style="border-color:rgba(63,185,80,0.2);">Options considered vs selected</div>
+          <div class="decision-callout" style="border-color:rgba(63,185,80,0.2);">Difference vs initial expectations</div>
+          <div class="decision-callout" style="border-color:rgba(63,185,80,0.2);">Shared assets &amp; reuse over time</div>
+        </div>
+      </div>
+    </div>
+    <div class="problem-callout" style="margin-top:20px;">
+      Developers shift from <strong>executing tasks</strong> to <strong class="green">improving decisions about tasks</strong> — which options to reuse, automate, delegate, or share.
+    </div>
+  </section>
+
   <!-- 3. THE IMPROVEMENT SOLUTION -->
   <section class="insight" id="solution">
     <div class="section-head">
@@ -1134,7 +1359,7 @@
 (function() {
   'use strict';
 
-  var SECTIONS = ['capacity', 'conversion', 'solution', 'pillars', 'cycle', 'outcome'];
+  var SECTIONS = ['capacity', 'conversion', 'decisions', 'solution', 'pillars', 'cycle', 'outcome'];
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------------------------------------------------------
