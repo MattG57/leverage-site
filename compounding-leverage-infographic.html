@@ -278,7 +278,7 @@
     overflow: hidden;
   }
   .metaphor-card .mc-visual {
-    height: 90px;
+    height: 99px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -347,6 +347,216 @@
   @keyframes noise-bounce {
     0%, 100% { transform: scaleY(1); }
     50% { transform: scaleY(0.4); }
+  }
+
+  /* Error-bar uncertainty visual */
+  .error-bar-chart {
+    position: relative;
+    width: 100%;
+    height: 99px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+  .error-bar-point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 24px;
+  }
+  .error-bar-whisker {
+    position: absolute;
+    width: 2px;
+    background: rgba(255,255,255,0.15);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .error-bar-cap {
+    position: absolute;
+    width: 10px;
+    height: 2px;
+    background: rgba(255,255,255,0.25);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .error-bar-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: none;
+  }
+  .error-bar-label {
+    position: absolute;
+    bottom: -14px;
+    font-size: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: center;
+    width: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .error-bar-axes {
+    position: relative;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .error-bar-x-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: var(--muted);
+    padding: 0 4px;
+    margin-top: 18px;
+  }
+  .error-bar-x-axis .axis-arrow {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.2));
+    margin: 0 6px;
+    position: relative;
+  }
+  .error-bar-x-axis .axis-arrow::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .error-bar-x-label-left { color: var(--green); font-weight: 600; }
+  .error-bar-x-label-right { color: var(--red); font-weight: 600; }
+  .error-bar-y-label {
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 7px;
+    color: var(--muted);
+    white-space: nowrap;
+    transform-origin: center center;
+  }
+
+  /* Decisions section — three-panel layout */
+  .decisions-panels {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .decisions-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .decisions-panel-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--muted);
+  }
+  .decisions-panel-label .phase-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 9px;
+  }
+  .phase-today { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .phase-how { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .phase-future { background: rgba(63,185,80,0.15); color: var(--green); }
+
+  /* Flywheel SVG */
+  .flywheel-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  /* Decision callouts */
+  .decision-callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .decision-callout {
+    font-size: 9px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--muted);
+    transition: color 0.3s, border-color 0.3s, background 0.3s;
+  }
+  .decision-callout.active {
+    color: var(--fg);
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* 5-ways levers */
+  .levers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+  .lever-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lever-bar {
+    height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 8px;
+    font-weight: 600;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .lever-desc {
+    font-size: 8px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .lever-parallel {
+    display: flex;
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .lever-parallel-block {
+    background: rgba(188,140,255,0.2);
+    border: 1px solid rgba(188,140,255,0.3);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 7px;
+    color: var(--purple);
+  }
+
+  @media (max-width: 700px) {
+    .decisions-panels {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 
   /* Ruler metaphor */
@@ -514,69 +724,51 @@
     justify-content: center;
     margin: 24px 0 16px;
   }
-  .cycle-node {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
-    text-align: center;
-    line-height: 1.3;
-  }
-  .cycle-node.see { background: rgba(88,166,255,0.12); border: 2px solid var(--accent); color: var(--accent); }
-  .cycle-node.measure { background: rgba(188,140,255,0.12); border: 2px solid var(--purple); color: var(--purple); }
-  .cycle-node.improve { background: rgba(63,185,80,0.12); border: 2px solid var(--green); color: var(--green); }
-  .cycle-node .icon { font-size: 24px; margin-bottom: 4px; }
-  .cycle-triangle {
+  .venn-container {
     position: relative;
     width: 100%;
-    max-width: 420px;
+    max-width: 460px;
     margin: 0 auto;
-    height: 320px;
+    height: 380px;
   }
-  .cycle-triangle svg {
+  .venn-container svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
-  .cycle-triangle .cycle-node {
+  .venn-label {
     position: absolute;
-    width: 100px;
-    height: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
   }
-  .cycle-triangle .cycle-node.see {
-    top: 0;
+  .venn-label.visibility { top: 0; left: 50%; transform: translateX(-50%); color: var(--accent); }
+  .venn-label.measurability { bottom: 0; right: 20px; color: var(--purple); }
+  .venn-label.improvability { bottom: 0; left: 20px; color: var(--green); }
+  .venn-pair {
+    position: absolute;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 90px;
+    line-height: 1.4;
+    opacity: 0.8;
+  }
+  .venn-pair.vm { top: 62%; right: 16%; }
+  .venn-pair.vi { top: 62%; left: 16%; }
+  .venn-pair.vo { top: 18%; left: 50%; transform: translateX(-50%); }
+  .venn-center {
+    position: absolute;
+    top: 52%;
     left: 50%;
-    transform: translateX(-50%);
-  }
-  .cycle-triangle .cycle-node.measure {
-    bottom: 20px;
-    right: 10px;
-  }
-  .cycle-triangle .cycle-node.improve {
-    bottom: 20px;
-    left: 10px;
-  }
-  .tri-arrow {
-    fill: none;
-    stroke-width: 2;
-    stroke-dasharray: 8 4;
-    animation: tri-dash 1.5s linear infinite;
-  }
-  .tri-arrow.a { stroke: var(--accent); }
-  .tri-arrow.b { stroke: var(--purple); }
-  .tri-arrow.c { stroke: var(--green); }
-  @keyframes tri-dash {
-    to { stroke-dashoffset: -24; }
-  }
-  .tri-arrowhead {
-    stroke-width: 2;
-    fill: none;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--fg);
+    line-height: 1.3;
   }
 
   /* Trend chart */
@@ -625,17 +817,17 @@
     .header h1 { font-size: 21px; }
     .section { padding: 0 16px; }
     .metaphor-row, .pillars { grid-template-columns: 1fr; }
-    .metaphor-card .mc-visual { height: 100px; }
+    .metaphor-card .mc-visual { height: 110px; }
   }
   @media (max-width: 460px) {
-    .cycle-triangle { height: 280px; }
-    .cycle-triangle .cycle-node { width: 84px; height: 84px; font-size: 11px; }
-    .cycle-node .icon { font-size: 20px; }
+    .venn-container { height: 260px; }
+    .venn-label { font-size: 10px; }
+    .venn-pair { font-size: 7.5px; }
   }
 
   /* Reduced motion: freeze ambient animation, keep final states */
   @media (prefers-reduced-motion: reduce) {
-    .breakout-zone, .noise-bar, .ripple-ring, .tri-arrow {
+    .breakout-zone, .noise-bar, .ripple-ring {
       animation: none !important;
     }
     .ripple-ring { opacity: 0.25; width: 60px; height: 60px; }
@@ -817,18 +1009,171 @@
           <h5>Leaky Conversion</h5>
           <p class="mc-desc">A full glass of capacity rides the SDLC conveyor, leaking through delays and rework. By the time it arrives, only about a quarter becomes real leverage.</p>
         </div>
-        <!-- Noisy signal: overlapping improvements -->
+        <!-- Noisy signal: error-bar uncertainty -->
         <div class="metaphor-card mc-conversion">
           <div class="mc-visual">
-            <div class="noise-bars" id="noiseBars" aria-hidden="true"></div>
+            <div style="position:relative;">
+              <div class="error-bar-chart" id="errorBarChart" aria-hidden="true"></div>
+              <div class="error-bar-x-axis">
+                <span class="error-bar-x-label-left">Local task</span>
+                <div class="axis-arrow"></div>
+                <span class="error-bar-x-label-right">Org-wide</span>
+              </div>
+            </div>
           </div>
           <h5>Signal Lost in Noise</h5>
-          <p class="mc-desc">Overlapping improvement efforts create a noisy aggregate signal. Without the ability to isolate and measure each, organizations see only the chaotic net effect.</p>
+          <p class="mc-desc">Uncertainty compounds with scope. Changes inside the error range can't be measured— poor measurement resolution limits what can be improved.</p>
         </div>
       </div>
       <div class="problem-callout">
         When building is cheap, what an org can justify is limited by what it can <strong class="orange">measure and confirm</strong>.
       </div>
+    </div>
+  </section>
+
+  <!-- 2b. DECISIONS — the flywheel of improving decisions -->
+  <section class="insight" id="decisions">
+    <div class="section-head">
+      <div class="section-label">The flywheel of improving decisions</div>
+      <button class="share-btn" data-share="decisions" aria-label="Copy link to this insight" title="Copy link to this insight"></button>
+    </div>
+    <p class="section-desc" style="text-align:center; max-width:700px; margin:0 auto 16px; color:var(--muted); font-size:13px;">
+      Freed capacity creates a choice: build more, or improve <em>how</em> you build. Developers who improve decisions create compounding leverage.
+    </p>
+    <div class="decisions-panels">
+      <!-- LEFT: Human Flywheel (Today) -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-today">Today</span></div>
+        <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" id="humanFlywheel" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Workflow Proficiency below, developer at overlap">
+          <!-- Upper loop: Process/Systems Leverage -->
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(88,166,255,0.25)" stroke-width="1.5"/>
+          <!-- Motion path for upper loop -->
+          <path id="humanUpperPath" d="M 45,80 A 75,50 0 1,1 45,80.01" fill="none" stroke="none"/>
+          <circle id="humanDot" r="5" fill="var(--accent)" opacity="0.9"/>
+
+          <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Process / Systems</text>
+          <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--accent)" font-weight="700">Leverage</text>
+          <!-- Upper loop step labels -->
+          <text class="hw-step" data-step="0" x="42" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Improve</text>
+          <text class="hw-step" data-step="0" x="42" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">Process Options</text>
+          <text class="hw-step" data-step="1" x="198" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Increase Usage</text>
+          <text class="hw-step" data-step="1" x="198" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">of Good Options</text>
+
+          <!-- Lower loop: Workflow Proficiency -->
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(188,140,255,0.3)" stroke-width="3"/>
+          <!-- Motion path for lower loop -->
+          <path id="humanLowerPath" d="M 35,190 A 85,58 0 1,1 35,190.01" fill="none" stroke="none"/>
+
+          <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--purple)" font-weight="700">Workflow Proficiency</text>
+          <!-- Lower loop step labels -->
+          <text class="hw-step" data-step="2" x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
+          <text class="hw-step" data-step="2" x="35" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">to Learn</text>
+          <text class="hw-step" data-step="3" x="205" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Plan &amp; Decide</text>
+          <text class="hw-step" data-step="3" x="205" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">Approach</text>
+          <text class="hw-step" data-step="4" x="120" y="256" text-anchor="middle" font-size="7" fill="var(--muted)">Execute Task</text>
+
+          <!-- Connection text between loops -->
+          <text x="120" y="118" text-anchor="middle" font-size="7" fill="var(--fg)" font-weight="600">Share &amp; Reuse</text>
+          <text x="120" y="127" text-anchor="middle" font-size="6.5" fill="var(--muted)">Skills / Options / Modules</text>
+
+          <!-- Developer icon at overlap -->
+          <text x="120" y="150" text-anchor="middle" font-size="18">👩‍💻</text>
+        </svg>
+        <div class="decision-callouts" id="humanCallouts">
+          <div class="decision-callout" data-step="3">Which option gives the most leverage?</div>
+          <div class="decision-callout" data-step="4">Was execution faster or better?</div>
+          <div class="decision-callout" data-step="2">What is the next best decision?</div>
+          <div class="decision-callout" data-step="0">Share? Is this reusable by others?</div>
+          <div class="decision-callout" data-step="1">Reuse? Has someone solved this already?</div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: 5 Improvement Levers -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-how">How</span></div>
+        <div class="levers-list">
+          <div class="lever-row">
+            <div class="lever-bar" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);">Single Task</div>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:80%; background:rgba(88,166,255,0.15); border:1px solid rgba(88,166,255,0.3);">AI-Assisted</div>
+            <span class="lever-desc">Ad Hoc AI</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:60%; background:rgba(188,140,255,0.15); border:1px solid rgba(188,140,255,0.3);">Agents</div>
+            <span class="lever-desc">AI-Driven</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:40%; background:rgba(63,185,80,0.15); border:1px solid rgba(63,185,80,0.3);">Automated</div>
+            <span class="lever-desc">Tools</span>
+          </div>
+          <div class="lever-row">
+            <div class="lever-bar" style="width:28%; background:rgba(210,153,34,0.15); border:1px solid rgba(210,153,34,0.3);">Reuse</div>
+            <span class="lever-desc">Components</span>
+          </div>
+          <div style="margin-top:8px; border-top:1px solid var(--card-border); padding-top:8px;">
+            <div style="font-size:8px; color:var(--muted); margin-bottom:4px;">+ Parallelism</div>
+            <div class="lever-parallel">
+              <div class="lever-parallel-block">Task 1</div>
+              <div class="lever-parallel-block">Task 2</div>
+              <div class="lever-parallel-block">Task 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Agent Flywheel (Future) -->
+      <div class="decisions-panel">
+        <div class="decisions-panel-label"><span class="phase-tag phase-future">Future</span></div>
+        <svg class="flywheel-svg" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" id="agentFlywheel" role="img" aria-label="Flywheel: two loops — Process/Systems Leverage above, Agent Proficiency below, agent at overlap">
+          <!-- Upper loop: Process/Systems Leverage -->
+          <ellipse cx="120" cy="80" rx="75" ry="50" fill="none" stroke="rgba(63,185,80,0.25)" stroke-width="1.5"/>
+          <path id="agentUpperPath" d="M 45,80 A 75,50 0 1,1 45,80.01" fill="none" stroke="none"/>
+          <circle id="agentDotUpper" r="5" fill="var(--orange)" opacity="0.9"/>
+          <circle id="agentDotUpper2" r="5" fill="var(--accent)" opacity="0.7"/>
+
+          <text x="120" y="62" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Process / Systems</text>
+          <text x="120" y="73" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Leverage</text>
+          <!-- Upper loop step labels -->
+          <text class="aw-step" data-step="0" x="42" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Improve</text>
+          <text class="aw-step" data-step="0" x="42" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">Process Options</text>
+          <text class="aw-step" data-step="1" x="198" y="72" text-anchor="middle" font-size="7" fill="var(--muted)">Increase Usage</text>
+          <text class="aw-step" data-step="1" x="198" y="81" text-anchor="middle" font-size="7" fill="var(--muted)">of Good Options</text>
+
+          <!-- Lower loop: Agent Proficiency -->
+          <ellipse cx="120" cy="190" rx="85" ry="58" fill="none" stroke="rgba(63,185,80,0.15)" stroke-width="1.5"/>
+          <path id="agentLowerPath" d="M 35,190 A 85,58 0 1,1 35,190.01" fill="none" stroke="none"/>
+          <circle id="agentDotLower" r="5" fill="var(--orange)" opacity="0.7"/>
+          <circle id="agentDotLower2" r="5" fill="var(--purple)" opacity="0.7"/>
+
+          <text x="120" y="200" text-anchor="middle" font-size="8" fill="var(--green)" font-weight="700">Agent Proficiency</text>
+          <!-- Lower loop step labels -->
+          <text class="aw-step" data-step="2" x="35" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Look back</text>
+          <text class="aw-step" data-step="2" x="35" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">to Evaluate</text>
+          <text class="aw-step" data-step="3" x="205" y="185" text-anchor="middle" font-size="7" fill="var(--muted)">Plan &amp; Decide</text>
+          <text class="aw-step" data-step="3" x="205" y="194" text-anchor="middle" font-size="7" fill="var(--muted)">Approach</text>
+          <text class="aw-step" data-step="4" x="120" y="256" text-anchor="middle" font-size="7" fill="var(--muted)">Execute Task</text>
+
+          <!-- Connection text between loops -->
+          <text x="120" y="118" text-anchor="middle" font-size="7" fill="var(--fg)" font-weight="600">Share &amp; Reuse</text>
+          <text x="120" y="127" text-anchor="middle" font-size="6.5" fill="var(--muted)">Skills / Options / Modules</text>
+
+          <!-- Agent icon at overlap -->
+          <text x="120" y="150" text-anchor="middle" font-size="18">🤖</text>
+          <!-- Green lead dot — traverses both loops -->
+          <circle id="agentDotLead" r="6" fill="var(--green)" opacity="1"/>
+        </svg>
+        <div class="decision-callouts" id="agentCallouts">
+          <div class="decision-callout" data-step="3">Options considered vs selected</div>
+          <div class="decision-callout" data-step="4">Difference vs initial expectations</div>
+          <div class="decision-callout" data-step="2">Evals on agent decision-making</div>
+          <div class="decision-callout" data-step="0">Shared assets over time</div>
+          <div class="decision-callout" data-step="1">Reuse over time</div>
+        </div>
+      </div>
+    </div>
+    <div class="problem-callout" style="margin-top:20px;">
+      Developers shift from <strong>executing tasks</strong> to <strong class="green">improving decisions about tasks</strong> — which options to reuse, automate, delegate, or share.
     </div>
   </section>
 
@@ -839,8 +1184,8 @@
       <button class="share-btn" data-share="solution" aria-label="Copy link to this insight" title="Copy link to this insight"></button>
     </div>
     <div class="problem-section">
-      <h3>Two capabilities turn freed capacity into compounding gains</h3>
-      <p class="section-desc">Precise, unified measurement and concurrent visibility let organizations see, justify, and capture many small improvements at once.</p>
+      <h3>Three capabilities turn freed capacity into compounding gains</h3>
+      <p class="section-desc">Precise measurement, concurrent visibility, and innersource reuse let organizations see, justify, and capture many small improvements at once.</p>
       <div class="metaphor-row">
         <!-- Unified ruler -->
         <div class="metaphor-card mc-improve">
@@ -855,7 +1200,7 @@
               </div>
             </div>
           </div>
-          <h5>One Yardstick, Every Scope</h5>
+          <h5>One Yardstick at Every Scope</h5>
           <p class="mc-desc">A single measurement that works at any level of zoom. The same metric that justifies a local change contributes to an overall view of SDLC improvement.</p>
         </div>
         <!-- Concurrent layers -->
@@ -868,7 +1213,7 @@
               <div class="layer-card" style="top:54px;left:5px;opacity:0.55;">Rework ↓</div>
             </div>
           </div>
-          <h5>Concurrent Visibility</h5>
+          <h5>Shared Visibility of Improvement</h5>
           <p class="mc-desc">See each improvement individually and combined. Overlapping efforts are isolated so you measure each on its own terms and understand the net result.</p>
         </div>
         <!-- Ripple / innersource reuse -->
@@ -881,7 +1226,7 @@
               <div class="ripple-center"></div>
             </div>
           </div>
-          <h5>Gains Spread Everywhere</h5>
+          <h5>Awareness and Reuse of Gains</h5>
           <p class="mc-desc">Open source and innersource let a single improvement ripple outward. A gain made once is captured by every team that can use it, compounding across the organization.</p>
         </div>
       </div>
@@ -894,14 +1239,13 @@
   <!-- 4. GITHUB PILLARS -->
   <section class="insight" id="pillars">
     <div class="section-head">
-      <div class="section-label">How GitHub enables compounding improvement</div>
+      <div class="section-label">How GitHub enables compounding improvement: <span style="color:var(--green)">Visibility, Measurability, Improvability</span></div>
       <button class="share-btn" data-share="pillars" aria-label="Copy link to this insight" title="Copy link to this insight"></button>
     </div>
     <div class="pillars">
       <div class="pillar">
         <div class="pillar-icon" aria-hidden="true">👁️</div>
         <span class="tag">Visible</span>
-        <h4>See It</h4>
         <ul>
           <li>Transparent, complete view</li>
           <li>See intent (Issues)</li>
@@ -912,7 +1256,6 @@
       <div class="pillar">
         <div class="pillar-icon" aria-hidden="true">📐</div>
         <span class="tag">Measurable</span>
-        <h4>Measure It</h4>
         <ul>
           <li>Complete and consistent</li>
           <li>Comparable across teams</li>
@@ -923,7 +1266,6 @@
       <div class="pillar">
         <div class="pillar-icon" aria-hidden="true">⚡</div>
         <span class="tag">Improvable</span>
-        <h4>Improve It</h4>
         <ul>
           <li>Automatable and delegable</li>
           <li>Enforceable via policy</li>
@@ -937,27 +1279,29 @@
   <!-- 5. CYCLE -->
   <section class="insight" id="cycle">
     <div class="section-head">
-      <div class="section-label">The compounding cycle</div>
+      <div class="section-label">All three must combine</div>
       <button class="share-btn" data-share="cycle" aria-label="Copy link to this insight" title="Copy link to this insight"></button>
     </div>
     <div class="cycle-wrap">
-      <div class="cycle-triangle" role="img" aria-label="Cycle diagram: See It leads to Measure It, which leads to Improve It, which leads back to See It.">
-        <!-- SVG arrows forming the triangle loop -->
-        <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- See → Measure (top-center to bottom-right) -->
-          <path d="M 250 75 C 310 120, 340 180, 320 220" class="tri-arrow a"/>
-          <polyline points="314,212 320,222 328,214" stroke="var(--accent)" class="tri-arrowhead"/>
-          <!-- Measure → Improve (bottom-right to bottom-left) -->
-          <path d="M 290 270 C 250 290, 180 290, 140 270" class="tri-arrow b"/>
-          <polyline points="148,276 138,270 146,262" stroke="var(--purple)" class="tri-arrowhead"/>
-          <!-- Improve → See (bottom-left to top-center) -->
-          <path d="M 100 220 C 80 180, 110 120, 170 75" class="tri-arrow c"/>
-          <polyline points="176,82 170,72 162,80" stroke="var(--green)" class="tri-arrowhead"/>
+      <div class="venn-container" role="img" aria-label="Venn diagram: Visibility, Measurability, and Improvability overlap. All three together produce compounding improvement.">
+        <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Visibility circle (top) -->
+          <circle cx="230" cy="140" r="120" fill="rgba(88,166,255,0.08)" stroke="var(--accent)" stroke-width="1.5"/>
+          <!-- Improvability circle (bottom-left) -->
+          <circle cx="170" cy="250" r="120" fill="rgba(63,185,80,0.08)" stroke="var(--green)" stroke-width="1.5"/>
+          <!-- Measurability circle (bottom-right) -->
+          <circle cx="290" cy="250" r="120" fill="rgba(188,140,255,0.08)" stroke="var(--purple)" stroke-width="1.5"/>
         </svg>
-        <!-- Nodes positioned at triangle vertices -->
-        <div class="cycle-node see"><div class="icon" aria-hidden="true">👁️</div>See It</div>
-        <div class="cycle-node improve"><div class="icon" aria-hidden="true">⚡</div>Improve It</div>
-        <div class="cycle-node measure"><div class="icon" aria-hidden="true">📐</div>Measure It</div>
+        <!-- Labels for each circle -->
+        <div class="venn-label visibility">👁️ Visibility</div>
+        <div class="venn-label measurability">📐 Measurability</div>
+        <div class="venn-label improvability">⚡ Improvability</div>
+        <!-- Pair intersections: what's missing -->
+        <div class="venn-pair vm">Trends can be tracked,<br>but are unintentional</div>
+        <div class="venn-pair vi">Options and Optimizations,<br>for optimization's sake</div>
+        <div class="venn-pair vo">Clear, but<br>unquantified problems</div>
+        <!-- Center: all three -->
+        <div class="venn-center">Realistic<br>Improvement</div>
       </div>
     </div>
   </section>
@@ -1032,7 +1376,7 @@
 (function() {
   'use strict';
 
-  var SECTIONS = ['capacity', 'conversion', 'solution', 'pillars', 'cycle', 'outcome'];
+  var SECTIONS = ['capacity', 'conversion', 'decisions', 'solution', 'pillars', 'cycle', 'outcome'];
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------------------------------------------------------
@@ -1174,23 +1518,282 @@
   })();
 
   /* ---------------------------------------------------------------
-     Noise bars
+     Error-bar uncertainty chart
      --------------------------------------------------------------- */
   (function() {
-    var container = document.getElementById('noiseBars');
+    var container = document.getElementById('errorBarChart');
     if (!container) return;
-    var barCount = 32;
-    for (var i = 0; i < barCount; i++) {
-      var bar = document.createElement('div');
-      bar.className = 'noise-bar';
-      var h = 15 + Math.random() * 55;
-      bar.style.height = h + 'px';
-      var hue = Math.random() > 0.5 ? '39' : '210'; // orange-ish or blue-ish
-      var opacity = 0.25 + Math.random() * 0.45;
-      bar.style.background = 'hsla(' + hue + ', 80%, 55%, ' + opacity + ')';
-      bar.style.animationDelay = (Math.random() * 1.8) + 's';
-      bar.style.animationDuration = (1.2 + Math.random() * 1.2) + 's';
-      container.appendChild(bar);
+
+    // Points: each has a baseline position (% from bottom) and an error range (px)
+    // Higher points get larger error bars
+    var points = [
+      { base: 25, range: 10, color: 'var(--green)',  label: 'Confirmable' },
+      { base: 40, range: 22, color: 'var(--accent)', label: '' },
+      { base: 54, range: 34, color: 'var(--orange)', label: '' },
+      { base: 68, range: 48, color: 'var(--red)',    label: '' },
+      { base: 82, range: 60, color: 'var(--red)',    label: 'Unjustifiable' }
+    ];
+
+    var chartHeight = 90;
+
+    points.forEach(function(p) {
+      var col = document.createElement('div');
+      col.className = 'error-bar-point';
+
+      var centerY = chartHeight - (p.base / 100 * chartHeight);
+      var halfRange = p.range / 2;
+      var topY = centerY - halfRange;
+      var bottomY = centerY + halfRange;
+
+      // Whisker (vertical line)
+      var whisker = document.createElement('div');
+      whisker.className = 'error-bar-whisker';
+      whisker.style.top = topY + 'px';
+      whisker.style.height = p.range + 'px';
+      col.appendChild(whisker);
+
+      // Top cap
+      var topCap = document.createElement('div');
+      topCap.className = 'error-bar-cap';
+      topCap.style.top = topY + 'px';
+      col.appendChild(topCap);
+
+      // Bottom cap
+      var bottomCap = document.createElement('div');
+      bottomCap.className = 'error-bar-cap';
+      bottomCap.style.top = (bottomY - 2) + 'px';
+      col.appendChild(bottomCap);
+
+      // Dot (animated within range)
+      var dot = document.createElement('div');
+      dot.className = 'error-bar-dot';
+      dot.style.background = p.color;
+      dot.style.top = centerY + 'px';
+      col.appendChild(dot);
+
+      // Label (only for first and last)
+      if (p.label) {
+        var lbl = document.createElement('div');
+        lbl.className = 'error-bar-label';
+        lbl.textContent = p.label;
+        col.appendChild(lbl);
+      }
+
+      container.appendChild(col);
+
+      // Animate the dot jittering within its error bar range
+      if (!reducedMotion) {
+        var speed = 800 + Math.random() * 1200;
+        var phase = Math.random() * Math.PI * 2;
+        function jitter(ts) {
+          var t = (ts || 0) / speed + phase;
+          // Combine two sine waves for organic movement
+          var offset = Math.sin(t) * 0.6 + Math.sin(t * 2.3) * 0.4;
+          var px = centerY + offset * halfRange * 0.85;
+          dot.style.top = px + 'px';
+          requestAnimationFrame(jitter);
+        }
+        requestAnimationFrame(jitter);
+      }
+    });
+  })();
+
+  /* ---------------------------------------------------------------
+     Flywheel dot animations + step highlighting
+     --------------------------------------------------------------- */
+  (function() {
+    if (reducedMotion) return;
+
+    function ellipsePoint(cx, cy, rx, ry, t) {
+      return { x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) };
+    }
+
+    function highlightSteps(svg, prefix, activeStep) {
+      var els = svg.querySelectorAll('.' + prefix + '-step');
+      els.forEach(function(el) {
+        var step = parseInt(el.getAttribute('data-step'));
+        el.setAttribute('fill', step === activeStep ? 'var(--fg)' : 'var(--muted)');
+        el.setAttribute('font-weight', step === activeStep ? '700' : '400');
+      });
+    }
+
+    function highlightCallouts(container, activeStep) {
+      if (!container) return;
+      var items = container.querySelectorAll('.decision-callout[data-step]');
+      items.forEach(function(el) {
+        var step = parseInt(el.getAttribute('data-step'));
+        el.classList.toggle('active', step === activeStep);
+      });
+    }
+
+    // --- HUMAN FLYWHEEL ---
+    // Path: Lower loop steps, with a detour through upper loop between
+    // "Look back to Learn" (step 2) and "Plan & Decide" (step 3).
+    //
+    // Sequence:  Execute(4) → Learn(2) → [detour: upper loop 0→1] → Plan(3) → Execute(4)...
+    // Timing:    3s each step = 15s total for 5 segments
+    //
+    // Lower: cx=120, cy=190, rx=85, ry=58
+    // Upper: cx=120, cy=80, rx=75, ry=50
+    //
+    // Angular positions on lower ellipse (starting from left=-PI):
+    //   Execute = bottom (PI/2 offset from -PI start) → angle ~PI/2
+    //   Learn = left → angle ~PI
+    //   Plan = right → angle ~0 (or 2PI)
+    //
+    // The dot goes: Execute(bottom) → Learn(left) → UP through upper loop → back down → Plan(right) → Execute(bottom)
+
+    var humanSvg = document.getElementById('humanFlywheel');
+    var humanDot = document.getElementById('humanDot');
+    var humanCallouts = document.getElementById('humanCallouts');
+
+    if (humanSvg && humanDot) {
+      // Developer spends more time in the lower (workflow) loop
+      // Lower loop segments: 4s each; Upper loop segments: 2s each
+      var segments = [
+        { loop: 'lower', startAngle: Math.PI/2,  endAngle: Math.PI,      step: 4, dur: 4 }, // Execute (bottom→left)
+        { loop: 'lower', startAngle: Math.PI,    endAngle: Math.PI*1.25, step: 2, dur: 4 }, // Learn (left, moving toward top)
+        { loop: 'upper', startAngle: Math.PI,    endAngle: 2*Math.PI,    step: 0, dur: 2 }, // Detour: Improve (upper left→right, clockwise)
+        { loop: 'upper', startAngle: 2*Math.PI,  endAngle: 3*Math.PI,    step: 1, dur: 2 }, // Detour: Increase Usage (upper right→left, clockwise)
+        { loop: 'lower', startAngle: -Math.PI*0.25, endAngle: 0,         step: 3, dur: 4 }, // Plan (approaching right)
+        { loop: 'lower', startAngle: 0,          endAngle: Math.PI/2,    step: 3, dur: 4 }  // Plan→Execute (right→bottom)
+      ];
+      var totalDur = segments.reduce(function(s, seg) { return s + seg.dur; }, 0);
+      var hStart = performance.now();
+
+      function animateHuman(now) {
+        var elapsed = ((now - hStart) / 1000) % totalDur;
+        // Find which segment we're in based on cumulative durations
+        var cumulative = 0;
+        var segIdx = 0;
+        for (var i = 0; i < segments.length; i++) {
+          if (elapsed < cumulative + segments[i].dur) { segIdx = i; break; }
+          cumulative += segments[i].dur;
+          if (i === segments.length - 1) segIdx = i;
+        }
+        var seg = segments[segIdx];
+        var segProgress = (elapsed - cumulative) / seg.dur;
+
+        // Interpolate angle
+        var angle = seg.startAngle + (seg.endAngle - seg.startAngle) * segProgress;
+        var p;
+        if (seg.loop === 'upper') {
+          p = ellipsePoint(120, 80, 75, 50, angle);
+        } else {
+          p = ellipsePoint(120, 190, 85, 58, angle);
+        }
+
+        humanDot.setAttribute('cx', p.x);
+        humanDot.setAttribute('cy', p.y);
+        highlightSteps(humanSvg, 'hw', seg.step);
+        highlightCallouts(humanCallouts, seg.step);
+        requestAnimationFrame(animateHuman);
+      }
+      requestAnimationFrame(animateHuman);
+    }
+
+    // --- AGENT FLYWHEEL: green lead dot traverses both loops + parallel dots ---
+    var agentSvg = document.getElementById('agentFlywheel');
+    var agentDotUpper = document.getElementById('agentDotUpper');
+    var agentDotUpper2 = document.getElementById('agentDotUpper2');
+    var agentDotLower = document.getElementById('agentDotLower');
+    var agentDotLower2 = document.getElementById('agentDotLower2');
+    var agentDotLead = document.getElementById('agentDotLead');
+    var agentCallouts = document.getElementById('agentCallouts');
+
+    if (agentSvg && agentDotLead) {
+      // Green lead dot: constant angular speed, same direction (clockwise) on both loops
+      // Phase 1: Lower loop full revolution (5s) — steps 4, 2, 3
+      // Phase 2: Upper loop full revolution (5s) — steps 0, 1
+      var phaseDur = 9; // seconds per loop revolution
+      var leadTotalDur = phaseDur * 2; // 18s full cycle
+
+      // Step zones by normalized angle (0..1 around the loop, clockwise from right)
+      // Lower loop: 3 steps evenly split starting from Plan & Decide (right)
+      function lowerStepForT(t) {
+        if (t < 0.33) return 3;      // Plan & Decide (right region)
+        if (t < 0.67) return 4;      // Execute (bottom region)
+        return 2;                      // Evaluate (left region)
+      }
+      // Upper loop: 2 steps evenly split starting from Improve (right)
+      function upperStepForT(t) {
+        return t < 0.5 ? 0 : 1;      // Improve (right), Increase Usage (left)
+      }
+
+      // Parallel dots config
+      var aUpperDur = 7;
+      var aLowerDur = 10;
+      var aStart = performance.now();
+
+      function animateAgent(now) {
+        var elapsed = (now - aStart) / 1000;
+
+        // --- Green lead dot: constant speed, clockwise on both ---
+        var cycleT = (elapsed % leadTotalDur);
+        var activeStep, leadP;
+        if (cycleT < phaseDur) {
+          // Phase 1: Lower loop, clockwise from right
+          var t = cycleT / phaseDur; // 0..1
+          var angle = t * 2 * Math.PI; // start from right, go clockwise
+          leadP = ellipsePoint(120, 190, 85, 58, angle);
+          activeStep = lowerStepForT(t);
+        } else {
+          // Phase 2: Upper loop, clockwise from left
+          var t = (cycleT - phaseDur) / phaseDur; // 0..1
+          var angle = Math.PI + t * 2 * Math.PI; // start from left, go clockwise
+          leadP = ellipsePoint(120, 80, 75, 50, angle);
+          activeStep = upperStepForT(t);
+        }
+        agentDotLead.setAttribute('cx', leadP.x);
+        agentDotLead.setAttribute('cy', leadP.y);
+
+        // --- Parallel dots (just orbit independently) ---
+        var tU1 = ((elapsed % aUpperDur) / aUpperDur) * 2 * Math.PI;
+        var pU1 = ellipsePoint(120, 80, 75, 50, tU1 + Math.PI);
+        agentDotUpper.setAttribute('cx', pU1.x);
+        agentDotUpper.setAttribute('cy', pU1.y);
+        var pU2 = ellipsePoint(120, 80, 75, 50, tU1 + Math.PI * 2);
+        agentDotUpper2.setAttribute('cx', pU2.x);
+        agentDotUpper2.setAttribute('cy', pU2.y);
+
+        var tL1 = ((elapsed % aLowerDur) / aLowerDur) * 2 * Math.PI;
+        var pL1 = ellipsePoint(120, 190, 85, 58, tL1 + Math.PI);
+        agentDotLower.setAttribute('cx', pL1.x);
+        agentDotLower.setAttribute('cy', pL1.y);
+        var pL2 = ellipsePoint(120, 190, 85, 58, tL1 + Math.PI * 2);
+        agentDotLower2.setAttribute('cx', pL2.x);
+        agentDotLower2.setAttribute('cy', pL2.y);
+
+        // --- Highlight: only the green lead dot's current step ---
+        var agentEls = agentSvg.querySelectorAll('.aw-step');
+        agentEls.forEach(function(el) {
+          var step = parseInt(el.getAttribute('data-step'));
+          var active = (step === activeStep);
+          el.setAttribute('fill', active ? 'var(--fg)' : 'var(--muted)');
+          el.setAttribute('font-weight', active ? '700' : '400');
+        });
+
+        if (agentCallouts) {
+          var items = agentCallouts.querySelectorAll('.decision-callout[data-step]');
+          items.forEach(function(el) {
+            var step = parseInt(el.getAttribute('data-step'));
+            if (step === activeStep) {
+              el.classList.add('active');
+              el.style.borderColor = 'rgba(63,185,80,0.5)';
+              el.style.background = 'rgba(63,185,80,0.1)';
+              el.style.boxShadow = '0 0 6px rgba(63,185,80,0.3)';
+            } else {
+              el.classList.remove('active');
+              el.style.borderColor = '';
+              el.style.background = '';
+              el.style.boxShadow = '';
+            }
+          });
+        }
+
+        requestAnimationFrame(animateAgent);
+      }
+      requestAnimationFrame(animateAgent);
     }
   })();
 
